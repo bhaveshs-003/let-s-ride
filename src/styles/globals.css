@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-nebula-bg text-nebula-text font-sans selection:bg-primary-400 selection:text-white;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: manipulation;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #0f172a;
+  }
+
+  /* Prevent text selection on mobile taps */
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Minimalist Flat/Glass base utility */
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/5 shadow-glass;
+  }
+
+  .glass-dark {
+    @apply bg-black/40 backdrop-blur-md border border-white/5 shadow-glass;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-nebula-bg;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary-400/30 rounded-full hover:bg-primary-400/50 transition-colors;
+  }
+}
+
+@layer components {
+  .touch-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 16px);
+  }
+
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
